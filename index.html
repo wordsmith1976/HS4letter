@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Letter Writing Task Allocator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 36px;
+      max-width: 640px;
+      width: 100%;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 22px;
+      color: #1a1a2e;
+      margin-bottom: 6px;
+    }
+    p.subtitle {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 28px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+    select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #333;
+      background: #fff;
+      margin-bottom: 20px;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23555' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+    }
+    select:focus { outline: none; border-color: #4f46e5; }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #3730a3; }
+    button:disabled { background: #a5a5a5; cursor: not-allowed; }
+    .result-box {
+      margin-top: 24px;
+      padding: 18px;
+      background: #eef2ff;
+      border-left: 4px solid #4f46e5;
+      border-radius: 8px;
+      display: none;
+    }
+    .result-box p { font-size: 14px; color: #333; line-height: 1.6; }
+    .result-box strong { color: #4f46e5; display: block; margin-bottom: 6px; font-size: 15px; }
+    .error-box {
+      margin-top: 16px;
+      padding: 14px;
+      background: #fee2e2;
+      border-left: 4px solid #ef4444;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #b91c1c;
+      display: none;
+    }
+    .already-box {
+      margin-top: 16px;
+      padding: 14px;
+      background: #fef9c3;
+      border-left: 4px solid #eab308;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #854d0e;
+      display: none;
+    }
+    .topic-option:disabled { color: #aaa; }
+    .status-note {
+      font-size: 12px;
+      color: #888;
+      margin-top: -14px;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>📝 Letter Writing Task Allocator</h1>
+  <p class="subtitle">Select your name and choose a topic. Each topic can only be picked once.</p>
+
+  <label for="studentSelect">Your Name</label>
+  <select id="studentSelect">
+    <option value="">-- Select your name --</option>
+    <option>Nakshatra Rajesh Shete</option>
+    <option>Abhirv Harish Nair</option>
+    <option>Apoorva Rane</option>
+    <option>Aryan Hiraman Waghmare</option>
+    <option>Basrur Advait Amit</option>
+    <option>Chavan Krishnaraj Jitendra</option>
+    <option>Chawla Mitali Ravikrishan</option>
+    <option>Chewale Aryan Satyen</option>
+    <option>Devanshu Pankaj Chimane</option>
+    <option>Dhanawade Trupti Sanjay</option>
+    <option>Dhawde Labhansh Lalit</option>
+    <option>Gaikwad Aditya Hiraman</option>
+    <option>Jawale Nishant Sahebrao</option>
+    <option>Kale Dreshti Devendra</option>
+    <option>Riddhi Keluskar</option>
+    <option>Khalife Saba Irfan</option>
+    <option>Khan Mohammed Rushaan Rais Ahmad</option>
+    <option>Khan Osaid Moin Ahmad</option>
+    <option>Koli Riya Ankush</option>
+    <option>Langhi Vishwesh Jalinder</option>
+    <option>Lavekar Grishma Pankaj</option>
+    <option>Maity Diya</option>
+    <option>Lodaya Vikramaditya Hiren</option>
+    <option>Jasmeet Singh Matharu</option>
+    <option>Mhatre Mansi Santosh</option>
+    <option>Mhatre Vedika Prashant</option>
+    <option>More Abhishek Namdev</option>
+    <option>More Aditi Dnyanesh</option>
+    <option>Pandey Aastha Jayprakash</option>
+    <option>Patel Dhruv Bhupesh</option>
+    <option>Patil Ayush Vinod</option>
+    <option>Patil Krish Dhaneshwar</option>
+    <option>Patil Tanishq Anil</option>
+    <option>Patil Vaishnav Rakesh</option>
+    <option>Patkar Parth Prasad</option>
+    <option>Poojari Yashraj Rajesh</option>
+    <option>Priyanshu Yadav</option>
+    <option>Purvi Motihar</option>
+    <option>Raut Krushank Pramod</option>
+    <option>Raut Sandesh Suryakant</option>
+    <option>Sagar Rajlaxmi Dattatrey</option>
+    <option>Salkar Aniket Shashikant</option>
+    <option>Sasmit Satish Shetty</option>
+    <option>Singh Hemant Amar</option>
+    <option>Singh Shrey Sunil</option>
+    <option>Tandel Ruchir Santosh</option>
+    <option>Thombare Sneha Tulshiram</option>
+    <option>Usman Gani Anwar Hussain</option>
+    <option>Lohakare Vaishnavi Sachin</option>
+    <option>Parag Narendra Kotak</option>
+    <option>Vaity Soham Prasad</option>
+    <option>Stuti Vats</option>
+    <option>Yadav Krishna Komal</option>
+    <option>Yadav Vaishnavi Gauri Shankar</option>
+    <option>Ghule Priyanka David</option>
+    <option>Anand Nishi Pritam</option>
+    <option>Ghule Aadesh David</option>
+    <option>Wagh Yash Vijay</option>
+    <option>Halgare Anjali Channappa</option>
+    <option>Mohite Rajratna Pramod</option>
+    <option>Bavalekar Adway Sanjay</option>
+  </select>
+
+  <label for="topicSelect">Choose Your Letter Writing Topic</label>
+  <select id="topicSelect">
+    <option value="">-- Select a topic --</option>
+    <option>Write a letter to your college principal requesting a 3-day leave due to a family function.</option>
+    <option>Write a letter to your principal asking for leave as you have to accompany your parents to the hospital.</option>
+    <option>Write a letter to your class teacher requesting leave for two days due to fever.</option>
+    <option>Write a letter to the principal requesting leave to attend your sibling's wedding.</option>
+    <option>Write a letter to your HOD requesting leave as you need to visit a government office for document verification.</option>
+    <option>Write a letter to the principal requesting a half-day leave for a personal errand.</option>
+    <option>Write a letter to your college principal asking for leave to appear in a competitive exam.</option>
+    <option>Write a letter to your principal requesting leave as there is a medical emergency at home.</option>
+    <option>Write a letter to your principal apologizing for being absent without prior information.</option>
+    <option>Write a letter to your teacher apologizing for submitting an assignment late.</option>
+    <option>Write a letter to the college librarian apologizing for losing a borrowed book.</option>
+    <option>Write a letter to your principal apologizing for misbehaving in class.</option>
+    <option>Write a letter to your HOD apologizing for missing an internal exam.</option>
+    <option>Write a letter to a teacher apologizing for being repeatedly late to class.</option>
+    <option>Write a letter to your principal apologizing for damaging college property accidentally.</option>
+    <option>Write a letter to your employer apologizing for arriving late to work on an important day.</option>
+    <option>Write a letter to your college principal requesting a duplicate ID card.</option>
+    <option>Write a letter to the principal requesting a character certificate for a job application.</option>
+    <option>Write a letter to the college office requesting a bonafide certificate.</option>
+    <option>Write a letter to your principal requesting a change in your examination centre.</option>
+    <option>Write a letter to the college librarian requesting an extension on a borrowed book.</option>
+    <option>Write a letter to the principal requesting permission to organize a cultural event in college.</option>
+    <option>Write a letter to the college administration requesting repair of broken benches in the classroom.</option>
+    <option>Write a letter to the principal requesting the installation of a water purifier on your floor.</option>
+    <option>Write a letter to the college office requesting a migration certificate.</option>
+    <option>Write a letter to the principal requesting extra coaching classes before the final exam.</option>
+    <option>Write a letter to your landlord requesting repair of a leaking tap in your rented flat.</option>
+    <option>Write a letter to your landlord complaining about a broken door lock in your room.</option>
+    <option>Write a letter to your landlord requesting the installation of a ceiling fan in the bedroom.</option>
+    <option>Write a letter to your landlord informing him about your plan to vacate the flat next month.</option>
+    <option>Write a letter to your landlord requesting a rent receipt for the past three months.</option>
+    <option>Write a letter to your landlord complaining about a water leakage from the ceiling during rains.</option>
+    <option>Write a letter to the Municipal Commissioner complaining about overflowing garbage bins in your locality.</option>
+    <option>Write a letter to the local ward officer requesting the repair of a broken streetlight on your road.</option>
+    <option>Write a letter to the Municipal office complaining about the poor condition of roads in your area.</option>
+    <option>Write a letter to the local civic authority requesting the installation of a speed breaker near a school.</option>
+    <option>Write a letter to the water supply department complaining about irregular water supply in your colony.</option>
+    <option>Write a letter to the Municipal Commissioner requesting the removal of an illegal encroachment on a footpath.</option>
+    <option>Write a letter to the local authority complaining about stray dogs creating a nuisance in your neighbourhood.</option>
+    <option>Write a letter to the electricity department complaining about frequent power cuts in your area.</option>
+    <option>Write a letter to your principal requesting permission to go on an educational tour.</option>
+    <option>Write a letter to your landlord requesting permission to install an internet connection in your rented room.</option>
+    <option>Write a letter to the local police station complaining about regular traffic congestion near your college.</option>
+    <option>Write a letter to your principal apologizing for using a mobile phone during class.</option>
+    <option>Write a letter to the Municipal office requesting the cleaning of a blocked drainage in your street.</option>
+    <option>Write a letter to your college hostel warden requesting a change of room.</option>
+    <option>Write a letter to your principal requesting permission to start a college magazine.</option>
+    <option>Write a letter to your landlord requesting a reduction in rent due to financial difficulty.</option>
+    <option>Write a letter to the local authority complaining about loud music from a nearby shop during late hours.</option>
+    <option>Write a letter to your principal requesting a date change for your internal examination due to a medical reason.</option>
+    <option>Write a letter to the electricity department requesting a new electricity connection for your rented flat.</option>
+    <option>Write a letter to your HOD requesting permission to submit your project a week late.</option>
+    <option>Write a letter to your landlord requesting permission to keep a pet in your rented flat.</option>
+    <option>Write a letter to the Municipal Commissioner requesting the construction of a public toilet in your locality.</option>
+    <option>Write a letter to your principal apologizing for not returning library books on time.</option>
+    <option>Write a letter to the water supply department requesting a new water connection for your residence.</option>
+    <option>Write a letter to your college administration requesting a refund of your caution deposit.</option>
+    <option>Write a letter to your landlord complaining about the unhygienic condition of the common bathroom.</option>
+    <option>Write a letter to the local ward officer requesting the trimming of overgrown trees on your street.</option>
+    <option>Write a letter to your principal requesting permission to invite a guest speaker for a seminar.</option>
+    <option>Write a letter to the local civic authority requesting the installation of dustbins in your neighbourhood.</option>
+  </select>
+  <p class="status-note">⚠️ Topics already taken by others will appear greyed out.</p>
+
+  <button id="submitBtn" onclick="assignTopic()">Confirm My Topic</button>
+
+  <div class="result-box" id="resultBox">
+    <strong id="resultName"></strong>
+    <p id="resultTopic"></p>
+  </div>
+  <div class="error-box" id="errorBox">Please select both your name and a topic before confirming.</div>
+  <div class="already-box" id="alreadyBox"></div>
+</div>
+
+<script>
+  const STORAGE_KEY = "letterTopicAllocations";
+
+  function getData() {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  }
+
+  function saveData(data) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  function refreshTopicDropdown() {
+    const data = getData();
+    const takenTopics = Object.values(data);
+    const topicSelect = document.getElementById("topicSelect");
+    Array.from(topicSelect.options).forEach(opt => {
+      if (opt.value === "") return;
+      if (takenTopics.includes(opt.value)) {
+        opt.disabled = true;
+        opt.text = "✗ " + opt.value;
+      } else {
+        opt.disabled = false;
+        opt.text = opt.value.replace(/^✗ /, "");
+      }
+    });
+  }
+
+  function checkIfStudentAlreadyPicked() {
+    const student = document.getElementById("studentSelect").value;
+    if (!student) return;
+    const data = getData();
+    const alreadyBox = document.getElementById("alreadyBox");
+    const resultBox = document.getElementById("resultBox");
+    if (data[student]) {
+      alreadyBox.style.display = "block";
+      alreadyBox.innerHTML = `<strong>⚠️ ${student}</strong>, you have already been assigned a topic:<br><br><em>"${data[student]}"</em>`;
+      resultBox.style.display = "none";
+    } else {
+      alreadyBox.style.display = "none";
+    }
+  }
+
+  function assignTopic() {
+    const student = document.getElementById("studentSelect").value;
+    const topic = document.getElementById("topicSelect").value;
+    const errorBox = document.getElementById("errorBox");
+    const resultBox = document.getElementById("resultBox");
+    const alreadyBox = document.getElementById("alreadyBox");
+
+    errorBox.style.display = "none";
+    resultBox.style.display = "none";
+    alreadyBox.style.display = "none";
+
+    if (!student || !topic) {
+      errorBox.style.display = "block";
+      return;
+    }
+
+    const data = getData();
+
+    if (data[student]) {
+      alreadyBox.style.display = "block";
+      alreadyBox.innerHTML = `<strong>⚠️ ${student}</strong>, you have already been assigned a topic:<br><br><em>"${data[student]}"</em>`;
+      return;
+    }
+
+    if (Object.values(data).includes(topic)) {
+      alreadyBox.style.display = "block";
+      alreadyBox.innerHTML = `<strong>⚠️ This topic is already taken!</strong> Please choose a different one.`;
+      return;
+    }
+
+    data[student] = topic;
+    saveData(data);
+    refreshTopicDropdown();
+
+    document.getElementById("resultName").textContent = "✅ " + student;
+    document.getElementById("resultTopic").textContent = "Your topic: " + topic;
+    resultBox.style.display = "block";
+  }
+
+  document.getElementById("studentSelect").addEventListener("change", checkIfStudentAlreadyPicked);
+
+  refreshTopicDropdown();
+</script>
+</body>
+</html>
